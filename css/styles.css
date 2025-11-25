@@ -1,0 +1,155 @@
+/* ===== PALETA ===== */
+:root {
+  --rojo: #a00000;
+  --rojo-oscuro: #820000;
+  --negro: #212121;
+  --gris-fondo: #f8f9fa;
+  --blanco: #ffffff;
+}
+
+/* ===== GENERAL ===== */
+body {
+  background-color: var(--gris-fondo);
+  color: var(--negro);
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.nav-link {
+  color: var(--negro) !important;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--rojo) !important;
+  transform: scale(1.05);
+}
+
+/* ===== BOTÓN ACCESO ===== */
+.btn-acceso {
+  background-color: var(--blanco);
+  border: 2px solid var(--rojo);
+  color: var(--rojo);
+  font-weight: bold;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-acceso:hover {
+  background-color: var(--rojo);
+  color: var(--blanco);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== BOTONES (laterales y grandes) ===== */
+.icon-btn,
+.icon-btn-large {
+  background-color: var(--blanco);
+  border: 2px solid var(--rojo);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  text-align: center;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* tamaños */
+.icon-btn {
+  width: 130px;
+  height: 130px;
+}
+
+.icon-btn-large {
+  width: 180px;
+  height: 180px;
+}
+
+/* ===== IMÁGENES ===== */
+/* ===== IMÁGENES ===== */
+.icon-btn img,
+.icon-btn-large img {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: auto;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* imagen lateral: más arriba */
+.icon-btn img {
+  top: 1px; /* ← Fijamos a 10px del borde superior */
+}
+
+/* imagen central grande: un poco más centrada */
+.icon-btn-large img {
+  top: 10px;
+}
+
+/* hover y normal */
+.img-normal {
+  opacity: 1;
+}
+
+.img-hover {
+  opacity: 0;
+}
+
+/* al hacer hover, cambia solo la opacidad (sin mover nada) */
+.icon-btn:hover .img-normal,
+.icon-btn-large:hover .img-normal {
+  opacity: 0;
+}
+
+.icon-btn:hover .img-hover,
+.icon-btn-large:hover .img-hover {
+  opacity: 1;
+}
+
+/* ===== TEXTO ===== */
+.icon-btn span,
+.icon-btn-large span {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--rojo);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+/* ===== EFECTO HOVER ===== */
+.icon-btn:hover,
+.icon-btn-large:hover {
+  background-color: var(--rojo);
+  border-color: var(--rojo-oscuro);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.icon-btn:hover span,
+.icon-btn-large:hover span {
+  color: var(--blanco);
+}
+
+/* ===== PIE ===== */
+footer {
+  border-top: 3px solid var(--rojo);
+  color: var(--rojo);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .icon-btn,
+  .icon-btn-large {
+    width: 100%;
+    height: auto;
+  }
+}
